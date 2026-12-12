@@ -1,0 +1,80 @@
+{
+  "name": "Lead Capture and Scoring API",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "wh",
+      "name": "Receive lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "b7e1c2a4-5d3f-4a8e-9c61-2f0d8a7b3e15"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Read the data sent to the webhook\nconst body = $input.first().json.body || {};\nconst name = String(body.name || '').trim();\nconst email = String(body.email || '').trim().toLowerCase();\nconst budget = Number(body.budget) || 0;\nconst message = String(body.message || '').trim();\n\n// 2. Validate the required fields\nconst errors = [];\nif (!name) errors.push('name is required');\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) errors.push('a valid email is required');\nif (errors.length) {\n  return [{ json: { status: 400, response: { success: false, errors } } }];\n}\n\n// 3. Score the lead from 0 to 100\nlet score = 20;                                   // valid contact details\nif (budget >= 3000) score += 50;                  // large budget\nelse if (budget > 0) score += 20;                 // smaller budget\nif (/urgent|asap|this week/i.test(message)) score += 30; // wants it soon\n\n// 4. Label the lead and build the reply\nconst grade = score >= 70 ? 'hot' : score >= 40 ? 'warm' : 'cold';\nreturn [{ json: { status: 200, response: { success: true, lead: { name, email, budget, score, grade } } } }];"
+      },
+      "id": "cd",
+      "name": "Validate and score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.response) }}",
+        "options": {
+          "responseCode": "={{ $json.status }}"
+        }
+      },
+      "id": "rs",
+      "name": "Send response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        760,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Receive lead": {
+      "main": [
+        [
+          {
+            "node": "Validate and score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and score": {
+      "main": [
+        [
+          {
+            "node": "Send response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

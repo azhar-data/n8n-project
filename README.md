@@ -1,10 +1,16 @@
 # 🚀 n8n Automation Workflow Library
 
-![Workflows](https://img.shields.io/badge/Workflows-180-6A5ACD?style=for-the-badge)
+![Workflows](https://img.shields.io/badge/Workflows-181-6A5ACD?style=for-the-badge)
 ![Categories](https://img.shields.io/badge/Categories-10-008080?style=for-the-badge)
 ![n8n](https://img.shields.io/badge/n8n-Importable-FF69B4?style=for-the-badge)
 
-A learning and portfolio collection of **180 importable n8n workflows**: 100 in 10 categories (80 more from community authors). Of the 100: **10 working examples** with real processing logic and **90 starter templates** to build on. These 100 need no credentials; community workflows need your own.
+A learning and portfolio collection of **181 importable n8n workflows**, including 1 complete project: 100 in 10 categories (80 more from community authors). Of the 100: **10 working examples** with real processing logic and **90 starter templates** to build on. These 100 need no credentials; community workflows need your own.
+
+## 🚀 Projects
+
+| Project | What it does |
+|---|---|
+| [Lead Capture and Scoring API](Projects/Lead_Capture_API) | Webhook that validates and scores incoming leads |
 
 ## 🔧 Tech stack
 

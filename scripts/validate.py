@@ -27,7 +27,7 @@ def main():
     files = sorted(ROOT.glob("*/*.json"))
     for path in files:
         errors += [f"{path.name}: {p}" for p in check_workflow(path)]
-    community = sorted(ROOT.glob("Community/*/*.json"))
+    community = sorted(ROOT.glob("Community/*/*.json")) + sorted(ROOT.glob("Projects/*/*.json"))
     for path in community:
         errors += [f"{path.name}: {p}" for p in check_workflow(path)]
     index = json.loads((ROOT / "workflow-index.json").read_text(encoding="utf-8"))
