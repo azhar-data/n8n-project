@@ -1,0 +1,74 @@
+{
+  "name": "Support SLA report",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-087",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-87",
+              "name": "template_name",
+              "value": "Support SLA report",
+              "type": "string"
+            },
+            {
+              "id": "category-87",
+              "name": "category",
+              "value": "Data_Analytics",
+              "type": "string"
+            },
+            {
+              "id": "payload-87",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"Support SLA report\",\"category\":\"Data_Analytics\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-087",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000087",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

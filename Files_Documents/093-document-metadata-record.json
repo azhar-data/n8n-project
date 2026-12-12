@@ -1,0 +1,74 @@
+{
+  "name": "Document metadata record",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-093",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-93",
+              "name": "template_name",
+              "value": "Document metadata record",
+              "type": "string"
+            },
+            {
+              "id": "category-93",
+              "name": "category",
+              "value": "Files_Documents",
+              "type": "string"
+            },
+            {
+              "id": "payload-93",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"Document metadata record\",\"category\":\"Files_Documents\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-093",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000093",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Incoming email parser",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-021",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-21",
+              "name": "template_name",
+              "value": "Incoming email parser",
+              "type": "string"
+            },
+            {
+              "id": "category-21",
+              "name": "category",
+              "value": "Email_Automation",
+              "type": "string"
+            },
+            {
+              "id": "payload-21",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"Incoming email parser\",\"category\":\"Email_Automation\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-021",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000021",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

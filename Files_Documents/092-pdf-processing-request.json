@@ -1,0 +1,74 @@
+{
+  "name": "PDF processing request",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-092",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-92",
+              "name": "template_name",
+              "value": "PDF processing request",
+              "type": "string"
+            },
+            {
+              "id": "category-92",
+              "name": "category",
+              "value": "Files_Documents",
+              "type": "string"
+            },
+            {
+              "id": "payload-92",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"PDF processing request\",\"category\":\"Files_Documents\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-092",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000092",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

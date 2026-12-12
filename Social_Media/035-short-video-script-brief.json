@@ -1,0 +1,74 @@
+{
+  "name": "Short video script brief",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-035",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-35",
+              "name": "template_name",
+              "value": "Short video script brief",
+              "type": "string"
+            },
+            {
+              "id": "category-35",
+              "name": "category",
+              "value": "Social_Media",
+              "type": "string"
+            },
+            {
+              "id": "payload-35",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"Short video script brief\",\"category\":\"Social_Media\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-035",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000035",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

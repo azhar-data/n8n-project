@@ -1,0 +1,74 @@
+{
+  "name": "Abandoned cart follow-up",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-053",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-53",
+              "name": "template_name",
+              "value": "Abandoned cart follow-up",
+              "type": "string"
+            },
+            {
+              "id": "category-53",
+              "name": "category",
+              "value": "E_Commerce_Retail",
+              "type": "string"
+            },
+            {
+              "id": "payload-53",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"Abandoned cart follow-up\",\"category\":\"E_Commerce_Retail\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-053",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000053",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

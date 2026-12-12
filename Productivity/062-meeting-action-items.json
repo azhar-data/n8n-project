@@ -1,0 +1,74 @@
+{
+  "name": "Meeting action items",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-062",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-62",
+              "name": "template_name",
+              "value": "Meeting action items",
+              "type": "string"
+            },
+            {
+              "id": "category-62",
+              "name": "category",
+              "value": "Productivity",
+              "type": "string"
+            },
+            {
+              "id": "payload-62",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"Meeting action items\",\"category\":\"Productivity\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-062",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000062",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

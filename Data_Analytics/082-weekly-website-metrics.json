@@ -1,0 +1,74 @@
+{
+  "name": "Weekly website metrics",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-082",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-82",
+              "name": "template_name",
+              "value": "Weekly website metrics",
+              "type": "string"
+            },
+            {
+              "id": "category-82",
+              "name": "category",
+              "value": "Data_Analytics",
+              "type": "string"
+            },
+            {
+              "id": "payload-82",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"Weekly website metrics\",\"category\":\"Data_Analytics\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-082",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000082",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

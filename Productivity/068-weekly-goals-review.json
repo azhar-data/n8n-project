@@ -1,0 +1,74 @@
+{
+  "name": "Weekly goals review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-068",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-68",
+              "name": "template_name",
+              "value": "Weekly goals review",
+              "type": "string"
+            },
+            {
+              "id": "category-68",
+              "name": "category",
+              "value": "Productivity",
+              "type": "string"
+            },
+            {
+              "id": "payload-68",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"Weekly goals review\",\"category\":\"Productivity\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-068",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000068",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

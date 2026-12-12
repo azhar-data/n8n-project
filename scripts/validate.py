@@ -24,7 +24,7 @@ def check_workflow(path):
 
 def main():
     errors = []
-    files = sorted(ROOT.glob("workflows/*/*.json"))
+    files = sorted(ROOT.glob("*/*.json"))
     for path in files:
         errors += [f"{path.name}: {p}" for p in check_workflow(path)]
     index = json.loads((ROOT / "workflow-index.json").read_text(encoding="utf-8"))
