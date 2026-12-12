@@ -11,7 +11,7 @@ The repository brings together complete webhook-based projects, runnable learnin
   <img src="https://img.shields.io/badge/Format-JSON-475569?style=for-the-badge&logo=json&logoColor=white" alt="JSON format" />
 </p>
 
-[Explore projects](#-complete-projects) · [Browse categories](#-workflow-categories) · [Quick start](#-quick-start) · [Validation](#-validation) · [Contributing](#-contributing)
+[Explore projects](#-complete-projects) · [Browse categories](#-workflow-categories) · [Quick start](#-quick-start) · [Validation](#-validation) · [License](#-license) · [Contributing](#-contributing)
 
 ---
 
@@ -144,6 +144,7 @@ These third-party workflows are **not original work by this repository's maintai
 
 ```text
 n8n-project/
+├── LICENSE                 # MIT license for maintainer-created materials only
 ├── Projects/               # Complete webhook-based projects
 ├── AI_ML/                  # AI and text-processing workflows
 ├── Lead_Generation/        # Lead capture and scoring examples
@@ -180,6 +181,12 @@ The script checks workflow JSON files, node links, and the workflow index.
 - Test with fictional or sanitized data first.
 - Apply least-privilege access when connecting external services.
 - Check third-party licensing and attribution requirements before reuse.
+
+## License
+
+The original materials authored by the repository maintainer are released under the **MIT License**. See the [LICENSE](LICENSE) file for the license text and its scope.
+
+**Third-party/community workflows are excluded from this MIT license.** They remain subject to their respective authors' licenses, copyright notices, attribution requirements, and terms. Check the original source before copying, modifying, redistributing, or using any community workflow commercially. The presence of a workflow in this repository does not grant additional rights to it.
 
 ## Contributing
 
