@@ -14,36 +14,27 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "name-27",
-              "name": "template_name",
-              "value": "Support issue categorizer",
-              "type": "string"
-            },
-            {
-              "id": "category-27",
-              "name": "category",
-              "value": "email-support",
-              "type": "string"
-            },
-            {
-              "id": "payload-27",
-              "name": "sample_payload",
-              "value": "{\"template_name\":\"Support issue categorizer\",\"category\":\"email-support\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
+        "jsCode": "// Sample data. Replace this node with your real trigger or source.\nconst rows = [\n  {\n    \"subject\": \"Password reset not working\"\n  },\n  {\n    \"subject\": \"Where is my order?\"\n  },\n  {\n    \"subject\": \"Partnership enquiry\"\n  }\n];\nreturn rows.map((row) => ({ json: row }));"
       },
-      "id": "set-027",
-      "name": "Prepare sample payload",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "id": "code-027-1",
+      "name": "Sample data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// First matching rule wins\nconst rules = [\n  { team: 'accounts', pattern: /password|login|account/i },\n  { team: 'shipping', pattern: /order|delivery|shipping/i },\n];\nreturn $input.all().map(({ json }) => {\n  const match = rules.find((rule) => rule.pattern.test(json.subject));\n  return { json: { ...json, team: match ? match.team : 'general' } };\n});"
+      },
+      "id": "code-027-2",
+      "name": "Process data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
         300
       ]
     }
@@ -54,7 +45,18 @@
       "main": [
         [
           {
-            "node": "Prepare sample payload",
+            "node": "Sample data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample data": {
+      "main": [
+        [
+          {
+            "node": "Process data",
             "type": "main",
             "index": 0
           }

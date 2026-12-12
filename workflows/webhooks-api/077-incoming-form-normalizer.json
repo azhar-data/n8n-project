@@ -14,36 +14,27 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "name-77",
-              "name": "template_name",
-              "value": "Incoming form normalizer",
-              "type": "string"
-            },
-            {
-              "id": "category-77",
-              "name": "category",
-              "value": "webhooks-api",
-              "type": "string"
-            },
-            {
-              "id": "payload-77",
-              "name": "sample_payload",
-              "value": "{\"template_name\":\"Incoming form normalizer\",\"category\":\"webhooks-api\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
+        "jsCode": "// Sample data. Replace this node with your real trigger or source.\nconst rows = [\n  {\n    \"Full Name\": \" Ahmed Raza \",\n    \"Email\": \"AHMED@example.com\",\n    \"Message\": \"Hello\"\n  },\n  {\n    \"Full Name\": \"\",\n    \"Email\": \"wrong-email\",\n    \"Message\": \"Hi\"\n  }\n];\nreturn rows.map((row) => ({ json: row }));"
       },
-      "id": "set-077",
-      "name": "Prepare sample payload",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "id": "code-077-1",
+      "name": "Sample data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Rename fields to a consistent format and flag invalid entries\nreturn $input.all().map(({ json }) => {\n  const full_name = (json['Full Name'] || '').trim();\n  const email = (json.Email || '').trim().toLowerCase();\n  const is_valid = full_name !== '' && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\n  return { json: { full_name, email, message: json.Message, is_valid } };\n});"
+      },
+      "id": "code-077-2",
+      "name": "Process data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
         300
       ]
     }
@@ -54,7 +45,18 @@
       "main": [
         [
           {
-            "node": "Prepare sample payload",
+            "node": "Sample data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample data": {
+      "main": [
+        [
+          {
+            "node": "Process data",
             "type": "main",
             "index": 0
           }

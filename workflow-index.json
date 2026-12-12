@@ -6,7 +6,8 @@
     "path": "workflows/ai-agents/001-ai-support-ticket-classifier.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "working-example"
   },
   {
     "number": 2,
@@ -15,7 +16,8 @@
     "path": "workflows/ai-agents/002-meeting-notes-summarizer.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 3,
@@ -24,7 +26,8 @@
     "path": "workflows/ai-agents/003-customer-feedback-sentiment.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 4,
@@ -33,7 +36,8 @@
     "path": "workflows/ai-agents/004-faq-answer-preparation.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 5,
@@ -42,7 +46,8 @@
     "path": "workflows/ai-agents/005-prompt-library-selector.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 6,
@@ -51,7 +56,8 @@
     "path": "workflows/ai-agents/006-document-intake-triage.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 7,
@@ -60,7 +66,8 @@
     "path": "workflows/ai-agents/007-product-description-drafter.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 8,
@@ -69,7 +76,8 @@
     "path": "workflows/ai-agents/008-email-intent-classifier.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 9,
@@ -78,7 +86,8 @@
     "path": "workflows/ai-agents/009-knowledge-base-query-router.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 10,
@@ -87,7 +96,8 @@
     "path": "workflows/ai-agents/010-daily-ai-research-brief.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 11,
@@ -96,7 +106,8 @@
     "path": "workflows/lead-generation/011-new-lead-intake.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 12,
@@ -105,7 +116,8 @@
     "path": "workflows/lead-generation/012-lead-qualification-checklist.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 13,
@@ -114,7 +126,8 @@
     "path": "workflows/lead-generation/013-lead-scoring-payload.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "working-example"
   },
   {
     "number": 14,
@@ -123,7 +136,8 @@
     "path": "workflows/lead-generation/014-website-enquiry-normalizer.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 15,
@@ -132,7 +146,8 @@
     "path": "workflows/lead-generation/015-crm-contact-preparation.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 16,
@@ -141,7 +156,8 @@
     "path": "workflows/lead-generation/016-lead-follow-up-reminder.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 17,
@@ -150,7 +166,8 @@
     "path": "workflows/lead-generation/017-duplicate-lead-detector.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 18,
@@ -159,7 +176,8 @@
     "path": "workflows/lead-generation/018-sales-call-preparation.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 19,
@@ -168,7 +186,8 @@
     "path": "workflows/lead-generation/019-lead-source-tracker.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 20,
@@ -177,7 +196,8 @@
     "path": "workflows/lead-generation/020-weekly-pipeline-summary.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 21,
@@ -186,7 +206,8 @@
     "path": "workflows/email-support/021-incoming-email-parser.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 22,
@@ -195,7 +216,8 @@
     "path": "workflows/email-support/022-support-acknowledgement-draft.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 23,
@@ -204,7 +226,8 @@
     "path": "workflows/email-support/023-urgent-email-flag.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 24,
@@ -213,7 +236,8 @@
     "path": "workflows/email-support/024-email-attachment-inventory.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 25,
@@ -222,7 +246,8 @@
     "path": "workflows/email-support/025-customer-reply-queue.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 26,
@@ -231,7 +256,8 @@
     "path": "workflows/email-support/026-unanswered-email-reminder.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 27,
@@ -240,7 +266,8 @@
     "path": "workflows/email-support/027-support-issue-categorizer.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "working-example"
   },
   {
     "number": 28,
@@ -249,7 +276,8 @@
     "path": "workflows/email-support/028-email-unsubscribe-request.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 29,
@@ -258,7 +286,8 @@
     "path": "workflows/email-support/029-daily-inbox-digest.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 30,
@@ -267,7 +296,8 @@
     "path": "workflows/email-support/030-escalation-notification-payload.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 31,
@@ -276,7 +306,8 @@
     "path": "workflows/social-content/031-linkedin-post-planner.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 32,
@@ -285,7 +316,8 @@
     "path": "workflows/social-content/032-content-calendar-entry.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 33,
@@ -294,7 +326,8 @@
     "path": "workflows/social-content/033-social-comment-tracker.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 34,
@@ -303,7 +336,8 @@
     "path": "workflows/social-content/034-hashtag-suggestion-brief.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "working-example"
   },
   {
     "number": 35,
@@ -312,7 +346,8 @@
     "path": "workflows/social-content/035-short-video-script-brief.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 36,
@@ -321,7 +356,8 @@
     "path": "workflows/social-content/036-campaign-performance-snapshot.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 37,
@@ -330,7 +366,8 @@
     "path": "workflows/social-content/037-brand-mention-record.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 38,
@@ -339,7 +376,8 @@
     "path": "workflows/social-content/038-repurpose-blog-content-brief.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 39,
@@ -348,7 +386,8 @@
     "path": "workflows/social-content/039-post-approval-request.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 40,
@@ -357,7 +396,8 @@
     "path": "workflows/social-content/040-weekly-social-report.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 41,
@@ -366,7 +406,8 @@
     "path": "workflows/data-extraction/041-csv-row-cleaner.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "working-example"
   },
   {
     "number": 42,
@@ -375,7 +416,8 @@
     "path": "workflows/data-extraction/042-website-data-capture-record.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 43,
@@ -384,7 +426,8 @@
     "path": "workflows/data-extraction/043-api-response-normalizer.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 44,
@@ -393,7 +436,8 @@
     "path": "workflows/data-extraction/044-contact-data-validator.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 45,
@@ -402,7 +446,8 @@
     "path": "workflows/data-extraction/045-date-format-standardizer.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 46,
@@ -411,7 +456,8 @@
     "path": "workflows/data-extraction/046-empty-field-detector.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 47,
@@ -420,7 +466,8 @@
     "path": "workflows/data-extraction/047-data-enrichment-request.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 48,
@@ -429,7 +476,8 @@
     "path": "workflows/data-extraction/048-json-payload-formatter.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 49,
@@ -438,7 +486,8 @@
     "path": "workflows/data-extraction/049-duplicate-record-review.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 50,
@@ -447,7 +496,8 @@
     "path": "workflows/data-extraction/050-daily-extraction-log.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 51,
@@ -456,7 +506,8 @@
     "path": "workflows/ecommerce/051-new-order-summary.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 52,
@@ -465,7 +516,8 @@
     "path": "workflows/ecommerce/052-low-stock-alert-payload.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "working-example"
   },
   {
     "number": 53,
@@ -474,7 +526,8 @@
     "path": "workflows/ecommerce/053-abandoned-cart-follow-up.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 54,
@@ -483,7 +536,8 @@
     "path": "workflows/ecommerce/054-refund-request-intake.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 55,
@@ -492,7 +546,8 @@
     "path": "workflows/ecommerce/055-product-review-triage.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 56,
@@ -501,7 +556,8 @@
     "path": "workflows/ecommerce/056-shipment-status-update.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 57,
@@ -510,7 +566,8 @@
     "path": "workflows/ecommerce/057-new-customer-welcome.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 58,
@@ -519,7 +576,8 @@
     "path": "workflows/ecommerce/058-order-exception-report.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 59,
@@ -528,7 +586,8 @@
     "path": "workflows/ecommerce/059-product-catalogue-cleanup.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 60,
@@ -537,7 +596,8 @@
     "path": "workflows/ecommerce/060-daily-sales-snapshot.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 61,
@@ -546,7 +606,8 @@
     "path": "workflows/productivity/061-daily-task-digest.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "working-example"
   },
   {
     "number": 62,
@@ -555,7 +616,8 @@
     "path": "workflows/productivity/062-meeting-action-items.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 63,
@@ -564,7 +626,8 @@
     "path": "workflows/productivity/063-appointment-reminder.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 64,
@@ -573,7 +636,8 @@
     "path": "workflows/productivity/064-personal-expense-record.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 65,
@@ -582,7 +646,8 @@
     "path": "workflows/productivity/065-project-status-update.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 66,
@@ -591,7 +656,8 @@
     "path": "workflows/productivity/066-deadline-warning-payload.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 67,
@@ -600,7 +666,8 @@
     "path": "workflows/productivity/067-new-task-intake.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 68,
@@ -609,7 +676,8 @@
     "path": "workflows/productivity/068-weekly-goals-review.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 69,
@@ -618,7 +686,8 @@
     "path": "workflows/productivity/069-team-standup-summary.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 70,
@@ -627,7 +696,8 @@
     "path": "workflows/productivity/070-recurring-checklist.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 71,
@@ -636,7 +706,8 @@
     "path": "workflows/webhooks-api/071-webhook-event-inspector.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 72,
@@ -645,7 +716,8 @@
     "path": "workflows/webhooks-api/072-api-request-template.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 73,
@@ -654,7 +726,8 @@
     "path": "workflows/webhooks-api/073-api-response-logger.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 74,
@@ -663,7 +736,8 @@
     "path": "workflows/webhooks-api/074-webhook-signature-review.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 75,
@@ -672,7 +746,8 @@
     "path": "workflows/webhooks-api/075-rate-limit-alert-payload.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 76,
@@ -681,7 +756,8 @@
     "path": "workflows/webhooks-api/076-http-error-report.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 77,
@@ -690,7 +766,8 @@
     "path": "workflows/webhooks-api/077-incoming-form-normalizer.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "working-example"
   },
   {
     "number": 78,
@@ -699,7 +776,8 @@
     "path": "workflows/webhooks-api/078-external-service-health-check.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 79,
@@ -708,7 +786,8 @@
     "path": "workflows/webhooks-api/079-retry-queue-record.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 80,
@@ -717,7 +796,8 @@
     "path": "workflows/webhooks-api/080-api-pagination-tracker.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 81,
@@ -726,7 +806,8 @@
     "path": "workflows/analytics-reporting/081-kpi-snapshot.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "working-example"
   },
   {
     "number": 82,
@@ -735,7 +816,8 @@
     "path": "workflows/analytics-reporting/082-weekly-website-metrics.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 83,
@@ -744,7 +826,8 @@
     "path": "workflows/analytics-reporting/083-monthly-revenue-summary.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 84,
@@ -753,7 +836,8 @@
     "path": "workflows/analytics-reporting/084-customer-churn-review.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 85,
@@ -762,7 +846,8 @@
     "path": "workflows/analytics-reporting/085-conversion-funnel-record.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 86,
@@ -771,7 +856,8 @@
     "path": "workflows/analytics-reporting/086-campaign-roi-input.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 87,
@@ -780,7 +866,8 @@
     "path": "workflows/analytics-reporting/087-support-sla-report.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 88,
@@ -789,7 +876,8 @@
     "path": "workflows/analytics-reporting/088-operations-dashboard-payload.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 89,
@@ -798,7 +886,8 @@
     "path": "workflows/analytics-reporting/089-data-quality-scorecard.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 90,
@@ -807,7 +896,8 @@
     "path": "workflows/analytics-reporting/090-executive-summary-input.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 91,
@@ -816,7 +906,8 @@
     "path": "workflows/files-documents/091-new-file-intake.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 92,
@@ -825,7 +916,8 @@
     "path": "workflows/files-documents/092-pdf-processing-request.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 93,
@@ -834,7 +926,8 @@
     "path": "workflows/files-documents/093-document-metadata-record.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 94,
@@ -843,7 +936,8 @@
     "path": "workflows/files-documents/094-invoice-extraction-queue.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 95,
@@ -852,7 +946,8 @@
     "path": "workflows/files-documents/095-file-naming-standardizer.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "working-example"
   },
   {
     "number": 96,
@@ -861,7 +956,8 @@
     "path": "workflows/files-documents/096-cloud-folder-audit.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 97,
@@ -870,7 +966,8 @@
     "path": "workflows/files-documents/097-document-approval-request.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 98,
@@ -879,7 +976,8 @@
     "path": "workflows/files-documents/098-image-asset-inventory.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 99,
@@ -888,7 +986,8 @@
     "path": "workflows/files-documents/099-archive-eligibility-check.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   },
   {
     "number": 100,
@@ -897,6 +996,7 @@
     "path": "workflows/files-documents/100-daily-document-register.json",
     "source": "original starter template",
     "credentials_required": false,
-    "activation": "manual"
+    "activation": "manual",
+    "level": "starter-template"
   }
 ]

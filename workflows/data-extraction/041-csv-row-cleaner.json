@@ -14,36 +14,27 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "name-41",
-              "name": "template_name",
-              "value": "CSV row cleaner",
-              "type": "string"
-            },
-            {
-              "id": "category-41",
-              "name": "category",
-              "value": "data-extraction",
-              "type": "string"
-            },
-            {
-              "id": "payload-41",
-              "name": "sample_payload",
-              "value": "{\"template_name\":\"CSV row cleaner\",\"category\":\"data-extraction\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
+        "jsCode": "// Sample data. Replace this node with your real trigger or source.\nconst rows = [\n  {\n    \"name\": \"  ali KHAN \",\n    \"email\": \"ALI@example.com \"\n  },\n  {\n    \"name\": \"Ali Khan\",\n    \"email\": \"ali@example.com\"\n  },\n  {\n    \"name\": \"sara ahmed\",\n    \"email\": \"sara@example.com\"\n  }\n];\nreturn rows.map((row) => ({ json: row }));"
       },
-      "id": "set-041",
-      "name": "Prepare sample payload",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "id": "code-041-1",
+      "name": "Sample data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Trim spaces, fix capital letters, keep one row per email\nconst seen = new Set();\nconst clean = [];\nfor (const { json } of $input.all()) {\n  const email = json.email.trim().toLowerCase();\n  if (seen.has(email)) continue;\n  seen.add(email);\n  const name = json.name.trim().toLowerCase()\n    .replace(/\\b\\w/g, (letter) => letter.toUpperCase());\n  clean.push({ json: { name, email } });\n}\nreturn clean;"
+      },
+      "id": "code-041-2",
+      "name": "Process data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
         300
       ]
     }
@@ -54,7 +45,18 @@
       "main": [
         [
           {
-            "node": "Prepare sample payload",
+            "node": "Sample data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample data": {
+      "main": [
+        [
+          {
+            "node": "Process data",
             "type": "main",
             "index": 0
           }

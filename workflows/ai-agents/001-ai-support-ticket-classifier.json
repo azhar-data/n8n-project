@@ -14,36 +14,27 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "name-1",
-              "name": "template_name",
-              "value": "AI support ticket classifier",
-              "type": "string"
-            },
-            {
-              "id": "category-1",
-              "name": "category",
-              "value": "ai-agents",
-              "type": "string"
-            },
-            {
-              "id": "payload-1",
-              "name": "sample_payload",
-              "value": "{\"template_name\":\"AI support ticket classifier\",\"category\":\"ai-agents\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
+        "jsCode": "// Sample data. Replace this node with your real trigger or source.\nconst rows = [\n  {\n    \"ticket_id\": \"T-101\",\n    \"message\": \"I was charged twice, please refund urgently\"\n  },\n  {\n    \"ticket_id\": \"T-102\",\n    \"message\": \"The app shows an error when I log in\"\n  },\n  {\n    \"ticket_id\": \"T-103\",\n    \"message\": \"What are your opening hours?\"\n  }\n];\nreturn rows.map((row) => ({ json: row }));"
       },
-      "id": "set-001",
-      "name": "Prepare sample payload",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "id": "code-001-1",
+      "name": "Sample data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Rule-based classification (no AI key needed)\nreturn $input.all().map(({ json }) => {\n  const text = json.message.toLowerCase();\n  let category = 'general';\n  if (/refund|charge|invoice|payment/.test(text)) category = 'billing';\n  else if (/error|bug|crash|log ?in/.test(text)) category = 'technical';\n  const priority = /urgent|asap|immediately/.test(text) ? 'high' : 'normal';\n  return { json: { ...json, category, priority } };\n});"
+      },
+      "id": "code-001-2",
+      "name": "Process data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
         300
       ]
     }
@@ -54,7 +45,18 @@
       "main": [
         [
           {
-            "node": "Prepare sample payload",
+            "node": "Sample data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample data": {
+      "main": [
+        [
+          {
+            "node": "Process data",
             "type": "main",
             "index": 0
           }

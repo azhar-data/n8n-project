@@ -14,36 +14,27 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "name-61",
-              "name": "template_name",
-              "value": "Daily task digest",
-              "type": "string"
-            },
-            {
-              "id": "category-61",
-              "name": "category",
-              "value": "productivity",
-              "type": "string"
-            },
-            {
-              "id": "payload-61",
-              "name": "sample_payload",
-              "value": "{\"template_name\":\"Daily task digest\",\"category\":\"productivity\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
+        "jsCode": "// Sample data. Replace this node with your real trigger or source.\nconst rows = [\n  {\n    \"task\": \"Send report\",\n    \"priority\": 2,\n    \"done\": false\n  },\n  {\n    \"task\": \"Fix login bug\",\n    \"priority\": 1,\n    \"done\": false\n  },\n  {\n    \"task\": \"Old task\",\n    \"priority\": 3,\n    \"done\": true\n  }\n];\nreturn rows.map((row) => ({ json: row }));"
       },
-      "id": "set-061",
-      "name": "Prepare sample payload",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "id": "code-061-1",
+      "name": "Sample data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Drop finished tasks, sort by priority and build one message\nconst open = $input.all()\n  .map((item) => item.json)\n  .filter((task) => !task.done)\n  .sort((a, b) => a.priority - b.priority);\nconst digest = open.map((task, i) => `${i + 1}. ${task.task}`).join('\\n');\nreturn [{ json: { open_tasks: open.length, digest } }];"
+      },
+      "id": "code-061-2",
+      "name": "Process data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
         300
       ]
     }
@@ -54,7 +45,18 @@
       "main": [
         [
           {
-            "node": "Prepare sample payload",
+            "node": "Sample data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample data": {
+      "main": [
+        [
+          {
+            "node": "Process data",
             "type": "main",
             "index": 0
           }

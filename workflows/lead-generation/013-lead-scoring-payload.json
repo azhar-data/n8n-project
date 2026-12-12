@@ -14,36 +14,27 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "name-13",
-              "name": "template_name",
-              "value": "Lead scoring payload",
-              "type": "string"
-            },
-            {
-              "id": "category-13",
-              "name": "category",
-              "value": "lead-generation",
-              "type": "string"
-            },
-            {
-              "id": "payload-13",
-              "name": "sample_payload",
-              "value": "{\"template_name\":\"Lead scoring payload\",\"category\":\"lead-generation\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
+        "jsCode": "// Sample data. Replace this node with your real trigger or source.\nconst rows = [\n  {\n    \"name\": \"Lead A\",\n    \"budget\": 5000,\n    \"has_email\": true,\n    \"timeline_days\": 14\n  },\n  {\n    \"name\": \"Lead B\",\n    \"budget\": 800,\n    \"has_email\": true,\n    \"timeline_days\": 90\n  },\n  {\n    \"name\": \"Lead C\",\n    \"budget\": 0,\n    \"has_email\": false,\n    \"timeline_days\": 180\n  }\n];\nreturn rows.map((row) => ({ json: row }));"
       },
-      "id": "set-013",
-      "name": "Prepare sample payload",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "id": "code-013-1",
+      "name": "Sample data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Add points for budget, contact details and urgency\nreturn $input.all().map(({ json }) => {\n  let score = 0;\n  if (json.budget >= 3000) score += 50;\n  else if (json.budget > 0) score += 20;\n  if (json.has_email) score += 20;\n  if (json.timeline_days <= 30) score += 30;\n  const grade = score >= 70 ? 'hot' : score >= 40 ? 'warm' : 'cold';\n  return { json: { ...json, score, grade } };\n});"
+      },
+      "id": "code-013-2",
+      "name": "Process data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
         300
       ]
     }
@@ -54,7 +45,18 @@
       "main": [
         [
           {
-            "node": "Prepare sample payload",
+            "node": "Sample data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample data": {
+      "main": [
+        [
+          {
+            "node": "Process data",
             "type": "main",
             "index": 0
           }

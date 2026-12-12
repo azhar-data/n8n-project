@@ -14,36 +14,27 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "name-81",
-              "name": "template_name",
-              "value": "KPI snapshot",
-              "type": "string"
-            },
-            {
-              "id": "category-81",
-              "name": "category",
-              "value": "analytics-reporting",
-              "type": "string"
-            },
-            {
-              "id": "payload-81",
-              "name": "sample_payload",
-              "value": "{\"template_name\":\"KPI snapshot\",\"category\":\"analytics-reporting\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
+        "jsCode": "// Sample data. Replace this node with your real trigger or source.\nconst rows = [\n  {\n    \"week\": \"W1\",\n    \"visitors\": 2000,\n    \"orders\": 50,\n    \"revenue\": 2500\n  },\n  {\n    \"week\": \"W2\",\n    \"visitors\": 0,\n    \"orders\": 0,\n    \"revenue\": 0\n  }\n];\nreturn rows.map((row) => ({ json: row }));"
       },
-      "id": "set-081",
-      "name": "Prepare sample payload",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "id": "code-081-1",
+      "name": "Sample data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Protect against division by zero\nconst divide = (a, b) => (b ? Number((a / b).toFixed(2)) : 0);\nreturn $input.all().map(({ json }) => ({\n  json: {\n    ...json,\n    conversion_rate_percent: divide(json.orders * 100, json.visitors),\n    average_order_value: divide(json.revenue, json.orders),\n  },\n}));"
+      },
+      "id": "code-081-2",
+      "name": "Process data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
         300
       ]
     }
@@ -54,7 +45,18 @@
       "main": [
         [
           {
-            "node": "Prepare sample payload",
+            "node": "Sample data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample data": {
+      "main": [
+        [
+          {
+            "node": "Process data",
             "type": "main",
             "index": 0
           }

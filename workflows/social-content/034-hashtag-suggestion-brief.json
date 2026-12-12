@@ -14,36 +14,27 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "name-34",
-              "name": "template_name",
-              "value": "Hashtag suggestion brief",
-              "type": "string"
-            },
-            {
-              "id": "category-34",
-              "name": "category",
-              "value": "social-content",
-              "type": "string"
-            },
-            {
-              "id": "payload-34",
-              "name": "sample_payload",
-              "value": "{\"template_name\":\"Hashtag suggestion brief\",\"category\":\"social-content\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
+        "jsCode": "// Sample data. Replace this node with your real trigger or source.\nconst rows = [\n  {\n    \"topic\": \"machine learning, python, data science, Python\"\n  }\n];\nreturn rows.map((row) => ({ json: row }));"
       },
-      "id": "set-034",
-      "name": "Prepare sample payload",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "id": "code-034-1",
+      "name": "Sample data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Split keywords, format them and remove duplicates\nreturn $input.all().map(({ json }) => {\n  const tags = json.topic.split(',')\n    .map((word) => '#' + word.toLowerCase().replace(/[^a-z0-9]/g, ''))\n    .filter((tag) => tag.length > 1);\n  return { json: { ...json, hashtags: [...new Set(tags)].join(' ') } };\n});"
+      },
+      "id": "code-034-2",
+      "name": "Process data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
         300
       ]
     }
@@ -54,7 +45,18 @@
       "main": [
         [
           {
-            "node": "Prepare sample payload",
+            "node": "Sample data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample data": {
+      "main": [
+        [
+          {
+            "node": "Process data",
             "type": "main",
             "index": 0
           }

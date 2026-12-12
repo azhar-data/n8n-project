@@ -14,36 +14,27 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "name-52",
-              "name": "template_name",
-              "value": "Low stock alert payload",
-              "type": "string"
-            },
-            {
-              "id": "category-52",
-              "name": "category",
-              "value": "ecommerce",
-              "type": "string"
-            },
-            {
-              "id": "payload-52",
-              "name": "sample_payload",
-              "value": "{\"template_name\":\"Low stock alert payload\",\"category\":\"ecommerce\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
+        "jsCode": "// Sample data. Replace this node with your real trigger or source.\nconst rows = [\n  {\n    \"sku\": \"SKU-1\",\n    \"stock\": 3,\n    \"reorder_level\": 10\n  },\n  {\n    \"sku\": \"SKU-2\",\n    \"stock\": 50,\n    \"reorder_level\": 10\n  },\n  {\n    \"sku\": \"SKU-3\",\n    \"stock\": 0,\n    \"reorder_level\": 5\n  }\n];\nreturn rows.map((row) => ({ json: row }));"
       },
-      "id": "set-052",
-      "name": "Prepare sample payload",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "id": "code-052-1",
+      "name": "Sample data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Keep only low-stock products and suggest an order quantity\nreturn $input.all()\n  .filter(({ json }) => json.stock <= json.reorder_level)\n  .map(({ json }) => ({\n    json: { ...json, order_quantity: json.reorder_level * 2 - json.stock },\n  }));"
+      },
+      "id": "code-052-2",
+      "name": "Process data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
         300
       ]
     }
@@ -54,7 +45,18 @@
       "main": [
         [
           {
-            "node": "Prepare sample payload",
+            "node": "Sample data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample data": {
+      "main": [
+        [
+          {
+            "node": "Process data",
             "type": "main",
             "index": 0
           }

@@ -1,36 +1,67 @@
 # n8n Automation Workflow Library
 
-A curated learning and portfolio repository containing **100 original, importable n8n starter workflows**. Each file is a small, credential-free example designed to demonstrate a practical automation pattern. They are intentionally inactive and use sample data only.
+A learning and portfolio collection of **100 importable n8n workflows** in 10 categories: **10 working examples** with real processing logic and **90 starter templates** to build on. No credentials are needed.
 
-## Repository structure
+## Featured working examples
 
-- `workflows/` — 100 workflow JSON files grouped by use case.
-- `SOURCES.md` — external n8n workflow repositories and discovery resources for further study.
-- `workflow-index.json` — machine-readable catalogue of the included examples.
+| # | Workflow | What it does |
+|---|----------|--------------|
+| 001 | [AI support ticket classifier](workflows/ai-agents/001-ai-support-ticket-classifier.json) | Sorts support tickets by category and priority using keyword rules |
+| 013 | [Lead scoring payload](workflows/lead-generation/013-lead-scoring-payload.json) | Scores leads from 0 to 100 and labels them hot, warm or cold |
+| 027 | [Support issue categorizer](workflows/email-support/027-support-issue-categorizer.json) | Routes support issues to the right team |
+| 034 | [Hashtag suggestion brief](workflows/social-content/034-hashtag-suggestion-brief.json) | Builds clean hashtags from topic keywords |
+| 041 | [CSV row cleaner](workflows/data-extraction/041-csv-row-cleaner.json) | Cleans names and emails and removes duplicate rows |
+| 052 | [Low stock alert payload](workflows/ecommerce/052-low-stock-alert-payload.json) | Lists products that need restocking |
+| 061 | [Daily task digest](workflows/productivity/061-daily-task-digest.json) | Creates a daily digest of open tasks, highest priority first |
+| 077 | [Incoming form normalizer](workflows/webhooks-api/077-incoming-form-normalizer.json) | Validates and standardizes incoming form submissions |
+| 081 | [KPI snapshot](workflows/analytics-reporting/081-kpi-snapshot.json) | Calculates conversion rate and average order value |
+| 095 | [File naming standardizer](workflows/files-documents/095-file-naming-standardizer.json) | Converts messy file names into a consistent format |
 
-## Import a workflow
-
-1. Open your n8n editor.
-2. Choose **Workflow menu → Import from File**.
-3. Select any `.json` file from `workflows/`.
-4. Review the nodes and replace sample values with your own data.
-5. Add credentials only when you connect a real service, then test before activation.
-
-## Important notes
-
-- These 100 starter workflows are newly authored examples for this repository; they are **not copied from third-party workflow collections**.
-- They demonstrate workflow structure and data handling. They do not claim to be production-ready integrations or fully tested against every n8n release.
-- No API keys, passwords, tokens, personal data, or credentials are included.
-- Review each workflow and test it in a safe environment before enabling it.
-- Third-party repositories are listed as learning/discovery references in [SOURCES.md](SOURCES.md). Their individual licenses and attribution requirements remain with their respective owners; do not assume that a collection-level license applies to every workflow inside it.
+Each one runs as **Manual Trigger → Sample data → Process data**. The classification and routing examples use keyword rules, not an AI model.
 
 ## Categories
 
-AI & text processing · Lead generation & CRM · Email & support · Social media & content · Data extraction & cleaning · E-commerce & operations · Productivity & notifications · Webhooks & API patterns · Reporting & analytics · File & document handling
+| Folder | Workflows |
+|--------|-----------|
+| [`ai-agents`](workflows/ai-agents) | 10 |
+| [`lead-generation`](workflows/lead-generation) | 10 |
+| [`email-support`](workflows/email-support) | 10 |
+| [`social-content`](workflows/social-content) | 10 |
+| [`data-extraction`](workflows/data-extraction) | 10 |
+| [`ecommerce`](workflows/ecommerce) | 10 |
+| [`productivity`](workflows/productivity) | 10 |
+| [`webhooks-api`](workflows/webhooks-api) | 10 |
+| [`analytics-reporting`](workflows/analytics-reporting) | 10 |
+| [`files-documents`](workflows/files-documents) | 10 |
 
-## n8n JSON format
+## Quick start
 
-n8n supports exporting and importing workflows as JSON files. See the [official import/export guide](https://docs.n8n.io/workflows/export-import/).
+1. In n8n, open the workflow menu and choose **Import from File**.
+2. Select a `.json` file from `workflows/`.
+3. Click **Test workflow** and check the output of each node.
+4. Replace **Sample data** with your own trigger or data source.
 
----
-Created as a practical learning and portfolio resource.
+## Project structure
+
+```
+workflows/            Workflow JSON files, grouped by category
+scripts/validate.py   Checks JSON files, node links and the index
+workflow-index.json   Catalogue with the level of each workflow
+SOURCES.md            External resources for further study
+```
+
+## Validate
+
+```bash
+python scripts/validate.py
+```
+
+## Notes
+
+- Starter templates contain a manual trigger and a sample payload only.
+- Test every workflow with safe data before connecting real services.
+- No API keys, passwords or personal data are included; sample values are fictional.
+
+## Author
+
+Maintained by [azhar-data](https://github.com/azhar-data).
