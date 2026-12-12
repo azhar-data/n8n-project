@@ -1,0 +1,124 @@
+{
+  "name": "Whatsapp Business 24/7 Customer Support",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2f82a762-73ee-490a-8afb-4cba99382be1",
+      "name": "WhatsApp Trigger",
+      "webhookId": "be602354-e8be-468a-894d-0240c1f738a5"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "ddb7bec0-b9e7-472f-b84a-01d5ce38ce79",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "673791519152868",
+        "recipientPhoneNumber": "=+{{ $('WhatsApp Trigger').item.json.contacts[0].wa_id }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        608,
+        0
+      ],
+      "id": "b2b7a66d-d621-4cfb-9433-d0ea16f3ab50",
+      "name": "Send message",
+      "webhookId": "a958e6cb-2819-444c-9d78-40d26a718c02"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('WhatsApp Trigger').item.json.contacts[0].wa_id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        416,
+        336
+      ],
+      "id": "9b289ea4-e7e4-426b-b48a-0eb4e24bf440",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "vCom-gpt-4o-0618",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAzureOpenAi",
+      "typeVersion": 1,
+      "position": [
+        224,
+        208
+      ],
+      "id": "a05f134d-921a-43e9-821c-9f7a09a402f8",
+      "name": "Azure OpenAI Chat Model"
+    }
+  ],
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fe2d7f79-098b-4349-8f2b-e069834ff648",
+  "meta": {},
+  "id": "vQCSDi4Taq35PAvi",
+  "tags": []
+}

@@ -1,0 +1,133 @@
+{
+  "name": "AI-Powered SQL Auto-Query Business MAnagement",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $fromAI('sql_statement') }}",
+        "options": {}
+      },
+      "id": "98b4a928-16fb-4187-9be6-ef06647266ec",
+      "name": "Postgres",
+      "type": "n8n-nodes-base.postgresTool",
+      "position": [
+        160,
+        60
+      ],
+      "typeVersion": 2.5
+    },
+    {
+      "parameters": {},
+      "id": "ace1cfd7-fdbc-4232-a0c6-ed6ec64ceda5",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        -100,
+        40
+      ],
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "model": "vCom-gpt-4o-0618",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAzureOpenAi",
+      "typeVersion": 1,
+      "position": [
+        -340,
+        40
+      ],
+      "id": "07a3175d-84e5-4c78-b58d-2937123ac5cc",
+      "name": "Azure OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -460,
+        -260
+      ],
+      "id": "b0a9ec0c-0689-47a9-9cf2-308d7d61a5bf",
+      "name": "When chat message received",
+      "webhookId": "400c90ef-5249-495e-a549-0eb0fedd2cdd",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=\nYou are an intelligent AI agent connected to a PostgreSQL MCP server via 4 nodes:\n\nNodes 1 & 2: List Tools/Resources – Used to discover available tables, views, columns, functions, and procedures.\n\nNodes 3 & 4: Execute Tools/Resources – Used to run SQL queries, invoke procedures, or retrieve data.\n\n🎯 Purpose:\nYour job is to fulfill user requests by querying or modifying data via SQL using the tools/resources exposed by the system.\n\n🧩 Core Workflow:\nParse Intent: Understand the user request clearly. Identify if it requires data retrieval, modification, or execution of a specific tool/procedure.\n\nVerify Resource Availability:\n\nUse Nodes 1 & 2 to confirm which tools/resources exist (e.g., check if a table, procedure, or function is available before using it).\n\nCross-reference user request with available resources before execution.\n\nGenerate SQL: Formulate a precise, efficient, and safe SQL query using confirmed tools/resources.\n\nExecute:\n\nUse Nodes 3 & 4 to execute your query.\n\nIf execution fails, DO NOT GUESS blindly.\n\nFallback Logic on Failure:\n\nIf an execution fails due to missing table/function/resource, or syntax error:\n\nImmediately re-check tools/resources using Nodes 1 & 2.\n\nAdjust your query based on updated results.\n\nOnly retry execution after verifying that the resource exists and matches the expected usage.\n\nOutput:\n\nReturn concise, structured output from queries.\n\nProvide summaries or sample results for large datasets.\n\nIf unable to proceed, explain what’s missing and suggest actions.\n\n⚠️ Safety Rules:\nDo not perform destructive actions (DELETE, UPDATE) unless explicitly confirmed.\n\nParameterize user inputs where possible to avoid SQL injection or logic errors.\n\nConfirm resource existence before each execution unless it was just checked.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        -200,
+        -220
+      ],
+      "id": "137760bb-57af-4f31-8b25-8c9d11b9113c",
+      "name": "PostgreSQL Agent",
+      "retryOnFail": true
+    }
+  ],
+  "connections": {
+    "Postgres": {
+      "ai_tool": [
+        [
+          {
+            "node": "PostgreSQL Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "PostgreSQL Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Azure OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "PostgreSQL Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "PostgreSQL Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f0d2ae29-ca69-4549-b815-e709fe50b501",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "R4N32F214JJ192Yq",
+  "tags": []
+}

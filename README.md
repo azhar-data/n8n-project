@@ -1,10 +1,10 @@
 # 🚀 n8n Automation Workflow Library
 
-![Workflows](https://img.shields.io/badge/Workflows-100-6A5ACD?style=for-the-badge)
+![Workflows](https://img.shields.io/badge/Workflows-180-6A5ACD?style=for-the-badge)
 ![Categories](https://img.shields.io/badge/Categories-10-008080?style=for-the-badge)
 ![n8n](https://img.shields.io/badge/n8n-Importable-FF69B4?style=for-the-badge)
 
-A learning and portfolio collection of **100 importable n8n workflows** in 10 categories: **10 working examples** with real processing logic and **90 starter templates** to build on. No credentials are needed.
+A learning and portfolio collection of **180 importable n8n workflows**: 100 in 10 categories (80 more from community authors). Of the 100: **10 working examples** with real processing logic and **90 starter templates** to build on. These 100 need no credentials; community workflows need your own.
 
 ## 🔧 Tech stack
 
@@ -46,6 +46,23 @@ Each one runs as **Manual Trigger → Sample data → Process data**. The classi
 | [Webhooks and APIs](Webhooks_API) | 10 |
 | [Analytics and Reporting](Data_Analytics) | 10 |
 | [Files and Documents](Files_Documents) | 10 |
+
+## 🌍 Community workflows
+
+80 workflows by other authors, shared under the MIT License. They are not my own work and have not been tested here.
+
+| Folder | Source | Workflows |
+|---|---|---|
+| [MaxLangsam](Community/MaxLangsam) | [MaxLangsam/My-AI-Agent-Collection](https://github.com/MaxLangsam/My-AI-Agent-Collection) | 5 |
+| [apache2op](Community/apache2op) | [apache2op/n8n-agents](https://github.com/apache2op/n8n-agents) | 1 |
+| [gustavoylc](Community/gustavoylc) | [gustavoylc/n8n-workflow-templates](https://github.com/gustavoylc/n8n-workflow-templates) | 6 |
+| [inagasai](Community/inagasai) | [inagasai/n8n-ai-workflow-templates](https://github.com/inagasai/n8n-ai-workflow-templates) | 13 |
+| [infranodus](Community/infranodus) | [infranodus/n8n-infranodus-workflow-templates](https://github.com/infranodus/n8n-infranodus-workflow-templates) | 17 |
+| [jr-nunez-dev](Community/jr-nunez-dev) | [jr-nunez-dev/n8n-automation-workflows-aiAgents](https://github.com/jr-nunez-dev/n8n-automation-workflows-aiAgents) | 14 |
+| [operantsolo-com](Community/operantsolo-com) | [operantsolo-com/n8n-free-workflow-templates](https://github.com/operantsolo-com/n8n-free-workflow-templates) | 13 |
+| [stevenjoker09](Community/stevenjoker09) | [stevenjoker09/n8n-business-automation-workflows](https://github.com/stevenjoker09/n8n-business-automation-workflows) | 1 |
+| [studiomeyer-io](Community/studiomeyer-io) | [studiomeyer-io/n8n-templates](https://github.com/studiomeyer-io/n8n-templates) | 9 |
+| [thenguyenvn90](Community/thenguyenvn90) | [thenguyenvn90/n8n-workflows](https://github.com/thenguyenvn90/n8n-workflows) | 1 |
 
 ## ⚡ Quick start
 

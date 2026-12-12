@@ -1,0 +1,619 @@
+{
+  "name": "AI Gmail Workflow Automation & Google Sheets Data Classifier Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1260,
+        820
+      ],
+      "id": "236e3dd1-1ab7-498c-bd12-f00a235228ea",
+      "name": "Gmail Trigger"
+    },
+    {
+      "parameters": {
+        "inputText": "=Subject: {{ $json.Subject }}\nEmail body: {{ $json.snippet }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Advertisements",
+              "description": "Promotional emails sent to a wide audience, such as product discounts, limited-time deals, newsletters, or brand announcements. If the email is intended for general marketing and not specific business communication, classify as Advertisement.\n"
+            },
+            {
+              "category": "Social Media",
+              "description": "Notifications or messages from platforms like LinkedIn, Instagram, Twitter, YouTube, or Facebook. This includes friend requests, likes, comments, or platform activity."
+            },
+            {
+              "category": "Personal",
+              "description": "Emails sent by friends, family, or personal contacts — often conversational, casual, or directly addressed to the individual without any commercial or professional intent."
+            },
+            {
+              "category": "Sales",
+              "description": "Emails focused on business metrics, reports, revenue, performance analysis, customer interest, product updates, or client communications.  **Important:** If the email contains sales reports, profitability, product success, or performance reviews — classify as Sales, even if it mentions products or pricing."
+            },
+            {
+              "category": "Recruitment",
+              "description": "Emails from job portals, recruiters, or companies discussing job openings, applications, interviews, or employment-related messages."
+            },
+            {
+              "category": "Receipts",
+              "description": "Emails that contain purchase confirmations, transaction receipts, invoices, or payment acknowledgements — usually from e-commerce, subscriptions, or service providers."
+            },
+            {
+              "category": "Others",
+              "description": "Emails that do not clearly fall into any specific category above. This includes random, system-generated, unclassified, or miscellaneous content."
+            },
+            {
+              "category": "Sponsership",
+              "description": "Emails discussing sponsorship offers, collaboration proposals for events, YouTube/social media partnerships, or financial partnership requests."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1,
+      "position": [
+        -1280,
+        460
+      ],
+      "id": "e05d41cc-c437-49c0-89c8-3cc395f181b3",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -100,
+        60
+      ],
+      "id": "b72a3889-bd13-48e2-939f-3480eae6cc82",
+      "name": "Gmail",
+      "webhookId": "2d2d23a1-58e2-4eaf-b528-0198bb7513ec"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_8245726540777932787"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -320,
+        60
+      ],
+      "id": "4cc3f3d1-6108-444e-a221-44b16bc5c9a8",
+      "name": "Advertisements",
+      "webhookId": "f546eda8-46ce-42e3-a0de-047ee73a9b33"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_3891963719940446337"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -320,
+        220
+      ],
+      "id": "838e84c0-97a3-4847-9c2a-457780100ab2",
+      "name": "Social Media",
+      "webhookId": "f546eda8-46ce-42e3-a0de-047ee73a9b33"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_1"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -320,
+        380
+      ],
+      "id": "05007308-8e45-4c89-8b66-41279e504a5c",
+      "name": "Personal",
+      "webhookId": "f546eda8-46ce-42e3-a0de-047ee73a9b33"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_4291783851235423495"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -320,
+        540
+      ],
+      "id": "3e0f23b3-ed76-4a8e-8a3a-0b2f8691c72b",
+      "name": "Sales",
+      "webhookId": "f546eda8-46ce-42e3-a0de-047ee73a9b33"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_128541451884546036"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -320,
+        700
+      ],
+      "id": "9bf55b00-e6a1-4790-9d22-7b8fdcbeb1a4",
+      "name": "Recruitment",
+      "webhookId": "f546eda8-46ce-42e3-a0de-047ee73a9b33"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_2924920834963940605"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -320,
+        860
+      ],
+      "id": "8c6a3792-578f-4200-a87f-73cb894efd29",
+      "name": "Receipts",
+      "webhookId": "f546eda8-46ce-42e3-a0de-047ee73a9b33"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_7671592596650642234"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -320,
+        1020
+      ],
+      "id": "552404fb-0d60-4970-8bf2-cb191ef9eee8",
+      "name": "Others",
+      "webhookId": "f546eda8-46ce-42e3-a0de-047ee73a9b33"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_7093953857433721210"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -320,
+        1180
+      ],
+      "id": "b2e0ecda-924c-448c-bf9c-94c4b88e431d",
+      "name": "Sponsership",
+      "webhookId": "f546eda8-46ce-42e3-a0de-047ee73a9b33"
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -100,
+        220
+      ],
+      "id": "9c608c93-cbcd-4bfe-a44b-c9a2709dbd63",
+      "name": "Gmail5",
+      "webhookId": "2d2d23a1-58e2-4eaf-b528-0198bb7513ec"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1DE_UKnjg7Wpuyjf_fFrdXQyoYRqD-i-iGePcyuJOpUI",
+          "mode": "list",
+          "cachedResultName": "Recipts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DE_UKnjg7Wpuyjf_fFrdXQyoYRqD-i-iGePcyuJOpUI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DE_UKnjg7Wpuyjf_fFrdXQyoYRqD-i-iGePcyuJOpUI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Gmail Trigger').item.json.id }}",
+            "Date": "={{ $now }}",
+            "Subject Line": "={{ $('Gmail Trigger').item.json.Subject }}",
+            "Summary": "={{ $json.message.content }}",
+            "Snippet": "={{ $('Gmail Trigger').item.json.snippet }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Subject Line",
+              "displayName": "Subject Line",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Snippet",
+              "displayName": "Snippet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        800,
+        1140
+      ],
+      "id": "2097ce15-3301-4d4b-ab7c-354fb808ebc3",
+      "name": "Google Sheets3"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1IcvleGkhEFlrMN8BlIu2fek0zvBDFseD6uvz023e35k",
+          "mode": "list",
+          "cachedResultName": "Recruitment",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IcvleGkhEFlrMN8BlIu2fek0zvBDFseD6uvz023e35k/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IcvleGkhEFlrMN8BlIu2fek0zvBDFseD6uvz023e35k/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Gmail Trigger').item.json.id }}",
+            "Date": "={{ $now }}",
+            "Subject Line": "={{ $('Gmail Trigger').item.json.Subject }}",
+            "Summary": "={{ $json.message.content }}",
+            "Snippet": "={{ $('Gmail Trigger').item.json.snippet }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Subject Line",
+              "displayName": "Subject Line",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Snippet",
+              "displayName": "Snippet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        800,
+        960
+      ],
+      "id": "0da866df-17cc-4559-ad9e-556362091a83",
+      "name": "Google Sheets4"
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "Its a Draft",
+        "message": "Hi Hello world",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -60,
+        540
+      ],
+      "id": "82100d43-e826-436d-9472-871aa4abd545",
+      "name": "Gmail1",
+      "webhookId": "0d58026f-f29c-4ae2-b9d5-8e155801c77d"
+    },
+    {
+      "parameters": {
+        "model": "vCom-gpt-4o-0618",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAzureOpenAi",
+      "typeVersion": 1,
+      "position": [
+        -1060,
+        720
+      ],
+      "id": "863c7be1-59ec-41d2-ab22-10dc54586d34",
+      "name": "Azure OpenAI Chat Model"
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "Advertisements",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Social Media",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Personal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sales",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Recruitment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Receipts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Others",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sponsership",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Advertisements": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Social Media": {
+      "main": [
+        [
+          {
+            "node": "Gmail5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Personal": {
+      "main": [
+        []
+      ]
+    },
+    "Sales": {
+      "main": [
+        [
+          {
+            "node": "Gmail1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receipts": {
+      "main": [
+        []
+      ]
+    },
+    "Recruitment": {
+      "main": [
+        []
+      ]
+    },
+    "Sponsership": {
+      "main": [
+        []
+      ]
+    },
+    "Google Sheets3": {
+      "main": [
+        []
+      ]
+    },
+    "Google Sheets4": {
+      "main": [
+        []
+      ]
+    },
+    "Azure OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "21340963-b4ed-44f9-9e39-346036d9ec06",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "r8XK6ok6zvrp8mHE",
+  "tags": []
+}
