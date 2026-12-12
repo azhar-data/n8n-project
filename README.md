@@ -4,7 +4,18 @@
 ![Categories](https://img.shields.io/badge/Categories-10-008080?style=for-the-badge)
 ![n8n](https://img.shields.io/badge/n8n-Importable-FF69B4?style=for-the-badge)
 
-A learning and portfolio collection of **182 importable n8n workflows**, including 2 complete projects: 100 in 10 categories (80 more from community authors). Of the 100: **10 working examples** with real processing logic and **90 starter templates** to build on. These 100 need no credentials; community workflows need your own.
+**182 importable n8n workflows**: complete webhook projects, working examples, starter templates and a credited community collection.
+
+[Projects](#-projects) • [Examples](#-featured-working-examples) • [Categories](#-categories) • [Community](#-community-workflows) • [Quick start](#-quick-start)
+
+## 📊 At a glance
+
+| Collection | Count | What you get | Credentials |
+|---|---|---|---|
+| Complete projects | 2 | Webhook in, processing, JSON response | Not needed |
+| Working examples | 10 | Real logic on sample data | Not needed |
+| Starter templates | 90 | Trigger and sample payload to build on | Not needed |
+| Community workflows | 80 | Work by other authors (MIT) | Often needed |
 
 ## 🚀 Projects
 
@@ -13,13 +24,22 @@ A learning and portfolio collection of **182 importable n8n workflows**, includi
 | [Lead Capture and Scoring API](Projects/Lead_Capture_API) | Webhook that validates and scores incoming leads |
 | [Support Ticket Router](Projects/Support_Ticket_Router) | Webhook that assigns a team and priority to support messages |
 
+## 🔀 How the projects work
+
+```mermaid
+flowchart LR
+    A[HTTP POST request] --> B[Webhook]
+    B --> C[Code: validate and process]
+    C --> D[JSON response]
+```
+
 ## 🔧 Tech stack
 
 | Layer | Used |
 |-------|------|
 | Platform | n8n |
-| Trigger | Manual Trigger |
-| Processing | Code (JavaScript), Set |
+| Triggers | Webhook (projects), Manual Trigger (examples) |
+| Processing | Code (JavaScript), Set, Respond to Webhook |
 | Validation | Python |
 
 ## ⭐ Featured working examples
@@ -74,14 +94,16 @@ Each one runs as **Manual Trigger → Sample data → Process data**. The classi
 ## ⚡ Quick start
 
 1. In n8n, open the workflow menu and choose **Import from File**.
-2. Select a `.json` file from any category folder.
+2. Select a `.json` file from a category folder or `Projects/`.
 3. Click **Test workflow** and check the output of each node.
-4. Replace **Sample data** with your own trigger or data source.
+4. In the examples, replace **Sample data** with your own trigger or data source. For projects, follow the README in the project folder.
 
 ## 🗂 Project structure
 
 ```
-<category>/           Workflow JSON files and a README
+Projects/             Complete webhook projects
+<category>/           Examples and starter templates
+Community/            Workflows by other authors, with licenses
 scripts/validate.py   Checks JSON files, node links and the index
 workflow-index.json   Catalogue with the level of each workflow
 SOURCES.md            External resources for further study
