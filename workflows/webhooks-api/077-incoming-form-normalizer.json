@@ -1,0 +1,74 @@
+{
+  "name": "Incoming form normalizer",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-077",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-77",
+              "name": "template_name",
+              "value": "Incoming form normalizer",
+              "type": "string"
+            },
+            {
+              "id": "category-77",
+              "name": "category",
+              "value": "webhooks-api",
+              "type": "string"
+            },
+            {
+              "id": "payload-77",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"Incoming form normalizer\",\"category\":\"webhooks-api\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-077",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000077",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

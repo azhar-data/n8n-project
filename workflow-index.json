@@ -1,0 +1,902 @@
+[
+  {
+    "number": 1,
+    "title": "AI support ticket classifier",
+    "category": "ai-agents",
+    "path": "workflows/ai-agents/001-ai-support-ticket-classifier.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 2,
+    "title": "Meeting notes summarizer",
+    "category": "ai-agents",
+    "path": "workflows/ai-agents/002-meeting-notes-summarizer.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 3,
+    "title": "Customer feedback sentiment",
+    "category": "ai-agents",
+    "path": "workflows/ai-agents/003-customer-feedback-sentiment.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 4,
+    "title": "FAQ answer preparation",
+    "category": "ai-agents",
+    "path": "workflows/ai-agents/004-faq-answer-preparation.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 5,
+    "title": "Prompt library selector",
+    "category": "ai-agents",
+    "path": "workflows/ai-agents/005-prompt-library-selector.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 6,
+    "title": "Document intake triage",
+    "category": "ai-agents",
+    "path": "workflows/ai-agents/006-document-intake-triage.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 7,
+    "title": "Product description drafter",
+    "category": "ai-agents",
+    "path": "workflows/ai-agents/007-product-description-drafter.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 8,
+    "title": "Email intent classifier",
+    "category": "ai-agents",
+    "path": "workflows/ai-agents/008-email-intent-classifier.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 9,
+    "title": "Knowledge base query router",
+    "category": "ai-agents",
+    "path": "workflows/ai-agents/009-knowledge-base-query-router.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 10,
+    "title": "Daily AI research brief",
+    "category": "ai-agents",
+    "path": "workflows/ai-agents/010-daily-ai-research-brief.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 11,
+    "title": "New lead intake",
+    "category": "lead-generation",
+    "path": "workflows/lead-generation/011-new-lead-intake.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 12,
+    "title": "Lead qualification checklist",
+    "category": "lead-generation",
+    "path": "workflows/lead-generation/012-lead-qualification-checklist.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 13,
+    "title": "Lead scoring payload",
+    "category": "lead-generation",
+    "path": "workflows/lead-generation/013-lead-scoring-payload.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 14,
+    "title": "Website enquiry normalizer",
+    "category": "lead-generation",
+    "path": "workflows/lead-generation/014-website-enquiry-normalizer.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 15,
+    "title": "CRM contact preparation",
+    "category": "lead-generation",
+    "path": "workflows/lead-generation/015-crm-contact-preparation.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 16,
+    "title": "Lead follow-up reminder",
+    "category": "lead-generation",
+    "path": "workflows/lead-generation/016-lead-follow-up-reminder.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 17,
+    "title": "Duplicate lead detector",
+    "category": "lead-generation",
+    "path": "workflows/lead-generation/017-duplicate-lead-detector.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 18,
+    "title": "Sales call preparation",
+    "category": "lead-generation",
+    "path": "workflows/lead-generation/018-sales-call-preparation.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 19,
+    "title": "Lead source tracker",
+    "category": "lead-generation",
+    "path": "workflows/lead-generation/019-lead-source-tracker.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 20,
+    "title": "Weekly pipeline summary",
+    "category": "lead-generation",
+    "path": "workflows/lead-generation/020-weekly-pipeline-summary.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 21,
+    "title": "Incoming email parser",
+    "category": "email-support",
+    "path": "workflows/email-support/021-incoming-email-parser.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 22,
+    "title": "Support acknowledgement draft",
+    "category": "email-support",
+    "path": "workflows/email-support/022-support-acknowledgement-draft.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 23,
+    "title": "Urgent email flag",
+    "category": "email-support",
+    "path": "workflows/email-support/023-urgent-email-flag.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 24,
+    "title": "Email attachment inventory",
+    "category": "email-support",
+    "path": "workflows/email-support/024-email-attachment-inventory.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 25,
+    "title": "Customer reply queue",
+    "category": "email-support",
+    "path": "workflows/email-support/025-customer-reply-queue.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 26,
+    "title": "Unanswered email reminder",
+    "category": "email-support",
+    "path": "workflows/email-support/026-unanswered-email-reminder.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 27,
+    "title": "Support issue categorizer",
+    "category": "email-support",
+    "path": "workflows/email-support/027-support-issue-categorizer.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 28,
+    "title": "Email unsubscribe request",
+    "category": "email-support",
+    "path": "workflows/email-support/028-email-unsubscribe-request.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 29,
+    "title": "Daily inbox digest",
+    "category": "email-support",
+    "path": "workflows/email-support/029-daily-inbox-digest.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 30,
+    "title": "Escalation notification payload",
+    "category": "email-support",
+    "path": "workflows/email-support/030-escalation-notification-payload.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 31,
+    "title": "LinkedIn post planner",
+    "category": "social-content",
+    "path": "workflows/social-content/031-linkedin-post-planner.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 32,
+    "title": "Content calendar entry",
+    "category": "social-content",
+    "path": "workflows/social-content/032-content-calendar-entry.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 33,
+    "title": "Social comment tracker",
+    "category": "social-content",
+    "path": "workflows/social-content/033-social-comment-tracker.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 34,
+    "title": "Hashtag suggestion brief",
+    "category": "social-content",
+    "path": "workflows/social-content/034-hashtag-suggestion-brief.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 35,
+    "title": "Short video script brief",
+    "category": "social-content",
+    "path": "workflows/social-content/035-short-video-script-brief.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 36,
+    "title": "Campaign performance snapshot",
+    "category": "social-content",
+    "path": "workflows/social-content/036-campaign-performance-snapshot.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 37,
+    "title": "Brand mention record",
+    "category": "social-content",
+    "path": "workflows/social-content/037-brand-mention-record.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 38,
+    "title": "Repurpose blog content brief",
+    "category": "social-content",
+    "path": "workflows/social-content/038-repurpose-blog-content-brief.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 39,
+    "title": "Post approval request",
+    "category": "social-content",
+    "path": "workflows/social-content/039-post-approval-request.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 40,
+    "title": "Weekly social report",
+    "category": "social-content",
+    "path": "workflows/social-content/040-weekly-social-report.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 41,
+    "title": "CSV row cleaner",
+    "category": "data-extraction",
+    "path": "workflows/data-extraction/041-csv-row-cleaner.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 42,
+    "title": "Website data capture record",
+    "category": "data-extraction",
+    "path": "workflows/data-extraction/042-website-data-capture-record.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 43,
+    "title": "API response normalizer",
+    "category": "data-extraction",
+    "path": "workflows/data-extraction/043-api-response-normalizer.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 44,
+    "title": "Contact data validator",
+    "category": "data-extraction",
+    "path": "workflows/data-extraction/044-contact-data-validator.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 45,
+    "title": "Date format standardizer",
+    "category": "data-extraction",
+    "path": "workflows/data-extraction/045-date-format-standardizer.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 46,
+    "title": "Empty field detector",
+    "category": "data-extraction",
+    "path": "workflows/data-extraction/046-empty-field-detector.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 47,
+    "title": "Data enrichment request",
+    "category": "data-extraction",
+    "path": "workflows/data-extraction/047-data-enrichment-request.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 48,
+    "title": "JSON payload formatter",
+    "category": "data-extraction",
+    "path": "workflows/data-extraction/048-json-payload-formatter.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 49,
+    "title": "Duplicate record review",
+    "category": "data-extraction",
+    "path": "workflows/data-extraction/049-duplicate-record-review.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 50,
+    "title": "Daily extraction log",
+    "category": "data-extraction",
+    "path": "workflows/data-extraction/050-daily-extraction-log.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 51,
+    "title": "New order summary",
+    "category": "ecommerce",
+    "path": "workflows/ecommerce/051-new-order-summary.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 52,
+    "title": "Low stock alert payload",
+    "category": "ecommerce",
+    "path": "workflows/ecommerce/052-low-stock-alert-payload.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 53,
+    "title": "Abandoned cart follow-up",
+    "category": "ecommerce",
+    "path": "workflows/ecommerce/053-abandoned-cart-follow-up.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 54,
+    "title": "Refund request intake",
+    "category": "ecommerce",
+    "path": "workflows/ecommerce/054-refund-request-intake.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 55,
+    "title": "Product review triage",
+    "category": "ecommerce",
+    "path": "workflows/ecommerce/055-product-review-triage.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 56,
+    "title": "Shipment status update",
+    "category": "ecommerce",
+    "path": "workflows/ecommerce/056-shipment-status-update.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 57,
+    "title": "New customer welcome",
+    "category": "ecommerce",
+    "path": "workflows/ecommerce/057-new-customer-welcome.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 58,
+    "title": "Order exception report",
+    "category": "ecommerce",
+    "path": "workflows/ecommerce/058-order-exception-report.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 59,
+    "title": "Product catalogue cleanup",
+    "category": "ecommerce",
+    "path": "workflows/ecommerce/059-product-catalogue-cleanup.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 60,
+    "title": "Daily sales snapshot",
+    "category": "ecommerce",
+    "path": "workflows/ecommerce/060-daily-sales-snapshot.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 61,
+    "title": "Daily task digest",
+    "category": "productivity",
+    "path": "workflows/productivity/061-daily-task-digest.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 62,
+    "title": "Meeting action items",
+    "category": "productivity",
+    "path": "workflows/productivity/062-meeting-action-items.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 63,
+    "title": "Appointment reminder",
+    "category": "productivity",
+    "path": "workflows/productivity/063-appointment-reminder.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 64,
+    "title": "Personal expense record",
+    "category": "productivity",
+    "path": "workflows/productivity/064-personal-expense-record.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 65,
+    "title": "Project status update",
+    "category": "productivity",
+    "path": "workflows/productivity/065-project-status-update.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 66,
+    "title": "Deadline warning payload",
+    "category": "productivity",
+    "path": "workflows/productivity/066-deadline-warning-payload.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 67,
+    "title": "New task intake",
+    "category": "productivity",
+    "path": "workflows/productivity/067-new-task-intake.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 68,
+    "title": "Weekly goals review",
+    "category": "productivity",
+    "path": "workflows/productivity/068-weekly-goals-review.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 69,
+    "title": "Team standup summary",
+    "category": "productivity",
+    "path": "workflows/productivity/069-team-standup-summary.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 70,
+    "title": "Recurring checklist",
+    "category": "productivity",
+    "path": "workflows/productivity/070-recurring-checklist.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 71,
+    "title": "Webhook event inspector",
+    "category": "webhooks-api",
+    "path": "workflows/webhooks-api/071-webhook-event-inspector.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 72,
+    "title": "API request template",
+    "category": "webhooks-api",
+    "path": "workflows/webhooks-api/072-api-request-template.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 73,
+    "title": "API response logger",
+    "category": "webhooks-api",
+    "path": "workflows/webhooks-api/073-api-response-logger.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 74,
+    "title": "Webhook signature review",
+    "category": "webhooks-api",
+    "path": "workflows/webhooks-api/074-webhook-signature-review.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 75,
+    "title": "Rate limit alert payload",
+    "category": "webhooks-api",
+    "path": "workflows/webhooks-api/075-rate-limit-alert-payload.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 76,
+    "title": "HTTP error report",
+    "category": "webhooks-api",
+    "path": "workflows/webhooks-api/076-http-error-report.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 77,
+    "title": "Incoming form normalizer",
+    "category": "webhooks-api",
+    "path": "workflows/webhooks-api/077-incoming-form-normalizer.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 78,
+    "title": "External service health check",
+    "category": "webhooks-api",
+    "path": "workflows/webhooks-api/078-external-service-health-check.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 79,
+    "title": "Retry queue record",
+    "category": "webhooks-api",
+    "path": "workflows/webhooks-api/079-retry-queue-record.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 80,
+    "title": "API pagination tracker",
+    "category": "webhooks-api",
+    "path": "workflows/webhooks-api/080-api-pagination-tracker.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 81,
+    "title": "KPI snapshot",
+    "category": "analytics-reporting",
+    "path": "workflows/analytics-reporting/081-kpi-snapshot.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 82,
+    "title": "Weekly website metrics",
+    "category": "analytics-reporting",
+    "path": "workflows/analytics-reporting/082-weekly-website-metrics.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 83,
+    "title": "Monthly revenue summary",
+    "category": "analytics-reporting",
+    "path": "workflows/analytics-reporting/083-monthly-revenue-summary.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 84,
+    "title": "Customer churn review",
+    "category": "analytics-reporting",
+    "path": "workflows/analytics-reporting/084-customer-churn-review.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 85,
+    "title": "Conversion funnel record",
+    "category": "analytics-reporting",
+    "path": "workflows/analytics-reporting/085-conversion-funnel-record.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 86,
+    "title": "Campaign ROI input",
+    "category": "analytics-reporting",
+    "path": "workflows/analytics-reporting/086-campaign-roi-input.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 87,
+    "title": "Support SLA report",
+    "category": "analytics-reporting",
+    "path": "workflows/analytics-reporting/087-support-sla-report.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 88,
+    "title": "Operations dashboard payload",
+    "category": "analytics-reporting",
+    "path": "workflows/analytics-reporting/088-operations-dashboard-payload.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 89,
+    "title": "Data quality scorecard",
+    "category": "analytics-reporting",
+    "path": "workflows/analytics-reporting/089-data-quality-scorecard.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 90,
+    "title": "Executive summary input",
+    "category": "analytics-reporting",
+    "path": "workflows/analytics-reporting/090-executive-summary-input.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 91,
+    "title": "New file intake",
+    "category": "files-documents",
+    "path": "workflows/files-documents/091-new-file-intake.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 92,
+    "title": "PDF processing request",
+    "category": "files-documents",
+    "path": "workflows/files-documents/092-pdf-processing-request.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 93,
+    "title": "Document metadata record",
+    "category": "files-documents",
+    "path": "workflows/files-documents/093-document-metadata-record.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 94,
+    "title": "Invoice extraction queue",
+    "category": "files-documents",
+    "path": "workflows/files-documents/094-invoice-extraction-queue.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 95,
+    "title": "File naming standardizer",
+    "category": "files-documents",
+    "path": "workflows/files-documents/095-file-naming-standardizer.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 96,
+    "title": "Cloud folder audit",
+    "category": "files-documents",
+    "path": "workflows/files-documents/096-cloud-folder-audit.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 97,
+    "title": "Document approval request",
+    "category": "files-documents",
+    "path": "workflows/files-documents/097-document-approval-request.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 98,
+    "title": "Image asset inventory",
+    "category": "files-documents",
+    "path": "workflows/files-documents/098-image-asset-inventory.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 99,
+    "title": "Archive eligibility check",
+    "category": "files-documents",
+    "path": "workflows/files-documents/099-archive-eligibility-check.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  },
+  {
+    "number": 100,
+    "title": "Daily document register",
+    "category": "files-documents",
+    "path": "workflows/files-documents/100-daily-document-register.json",
+    "source": "original starter template",
+    "credentials_required": false,
+    "activation": "manual"
+  }
+]

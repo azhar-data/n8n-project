@@ -1,0 +1,74 @@
+{
+  "name": "CSV row cleaner",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-041",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-41",
+              "name": "template_name",
+              "value": "CSV row cleaner",
+              "type": "string"
+            },
+            {
+              "id": "category-41",
+              "name": "category",
+              "value": "data-extraction",
+              "type": "string"
+            },
+            {
+              "id": "payload-41",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"CSV row cleaner\",\"category\":\"data-extraction\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-041",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000041",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

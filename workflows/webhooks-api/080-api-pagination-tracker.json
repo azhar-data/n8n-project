@@ -1,0 +1,74 @@
+{
+  "name": "API pagination tracker",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-080",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-80",
+              "name": "template_name",
+              "value": "API pagination tracker",
+              "type": "string"
+            },
+            {
+              "id": "category-80",
+              "name": "category",
+              "value": "webhooks-api",
+              "type": "string"
+            },
+            {
+              "id": "payload-80",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"API pagination tracker\",\"category\":\"webhooks-api\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-080",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000080",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

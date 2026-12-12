@@ -1,0 +1,74 @@
+{
+  "name": "Data quality scorecard",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-089",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-89",
+              "name": "template_name",
+              "value": "Data quality scorecard",
+              "type": "string"
+            },
+            {
+              "id": "category-89",
+              "name": "category",
+              "value": "analytics-reporting",
+              "type": "string"
+            },
+            {
+              "id": "payload-89",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"Data quality scorecard\",\"category\":\"analytics-reporting\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-089",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000089",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

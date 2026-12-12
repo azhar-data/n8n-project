@@ -1,0 +1,74 @@
+{
+  "name": "Daily extraction log",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-050",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-50",
+              "name": "template_name",
+              "value": "Daily extraction log",
+              "type": "string"
+            },
+            {
+              "id": "category-50",
+              "name": "category",
+              "value": "data-extraction",
+              "type": "string"
+            },
+            {
+              "id": "payload-50",
+              "name": "sample_payload",
+              "value": "{\"template_name\":\"Daily extraction log\",\"category\":\"data-extraction\",\"status\":\"starter-template\",\"note\":\"Replace this sample payload with data from your trigger or integration.\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-050",
+      "name": "Prepare sample payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare sample payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00000000-0000-4000-8000-000000000050",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
