@@ -21,18 +21,18 @@ Each one runs as **Manual Trigger → Sample data → Process data**. The classi
 
 ## Categories
 
-| Folder | Workflows |
+| Category | Workflows |
 |--------|-----------|
-| [`ai-agents`](workflows/ai-agents) | 10 |
-| [`lead-generation`](workflows/lead-generation) | 10 |
-| [`email-support`](workflows/email-support) | 10 |
-| [`social-content`](workflows/social-content) | 10 |
-| [`data-extraction`](workflows/data-extraction) | 10 |
-| [`ecommerce`](workflows/ecommerce) | 10 |
-| [`productivity`](workflows/productivity) | 10 |
-| [`webhooks-api`](workflows/webhooks-api) | 10 |
-| [`analytics-reporting`](workflows/analytics-reporting) | 10 |
-| [`files-documents`](workflows/files-documents) | 10 |
+| [AI Agents and Text Processing](workflows/ai-agents) | 10 |
+| [Lead Generation](workflows/lead-generation) | 10 |
+| [Email and Support](workflows/email-support) | 10 |
+| [Social Media and Content](workflows/social-content) | 10 |
+| [Data Extraction and Cleaning](workflows/data-extraction) | 10 |
+| [E-commerce](workflows/ecommerce) | 10 |
+| [Productivity](workflows/productivity) | 10 |
+| [Webhooks and APIs](workflows/webhooks-api) | 10 |
+| [Analytics and Reporting](workflows/analytics-reporting) | 10 |
+| [Files and Documents](workflows/files-documents) | 10 |
 
 ## Quick start
 
