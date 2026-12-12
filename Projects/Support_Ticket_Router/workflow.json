@@ -1,0 +1,80 @@
+{
+  "name": "Support Ticket Router",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-ticket",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "wh",
+      "name": "Receive ticket",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "c3a9d7f1-8b24-4e6c-a5d0-91f4b2e8c6a7"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Read the ticket sent to the webhook\nconst body = $input.first().json.body || {};\nconst message = String(body.message || '').trim();\nif (!message) {\n  return [{ json: { status: 400, response: { success: false, error: 'message is required' } } }];\n}\n\n// 2. Choose the team using keywords (first match wins)\nconst rules = [\n  { team: 'billing', pattern: /refund|payment|invoice|charge/i },\n  { team: 'technical', pattern: /error|bug|crash|login|password/i },\n  { team: 'sales', pattern: /price|pricing|quote|demo/i },\n];\nconst match = rules.find((rule) => rule.pattern.test(message));\nconst team = match ? match.team : 'general';\n\n// 3. Set the priority\nconst priority = /urgent|asap|immediately/i.test(message) ? 'high' : 'normal';\n\n// 4. Build the reply\nreturn [{ json: { status: 200, response: { success: true, team, priority } } }];"
+      },
+      "id": "cd",
+      "name": "Route ticket",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.response) }}",
+        "options": {
+          "responseCode": "={{ $json.status }}"
+        }
+      },
+      "id": "rs",
+      "name": "Send response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        760,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Receive ticket": {
+      "main": [
+        [
+          {
+            "node": "Route ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route ticket": {
+      "main": [
+        [
+          {
+            "node": "Send response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
