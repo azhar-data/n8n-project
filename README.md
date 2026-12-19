@@ -1,50 +1,42 @@
-# n8n Automation Workflow Library
+# n8n automation portfolio
 
-A curated collection of **182 n8n workflow assets** covering business automation, lead generation, AI-assisted processes, data handling, analytics, productivity, and API integrations.
+**Azhar · [@azhar-data](https://github.com/azhar-data)**  
+I build reporting and operations workflows for small businesses. Each featured project includes an importable n8n workflow and a way to test it with fictional data.
 
-The repository brings together complete webhook-based projects, runnable learning examples, starter templates, and clearly attributed community workflows. It is designed to help developers, automation builders, and learners explore workflow patterns and adapt them to their own use cases.
+## Featured project · Meta Ads daily report
 
-<p align="left">
-  <img src="https://img.shields.io/badge/n8n-workflow%20automation-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n" />
-  <img src="https://img.shields.io/badge/Workflows-182-2563EB?style=for-the-badge" alt="182 workflows" />
-  <img src="https://img.shields.io/badge/Categories-10-0F766E?style=for-the-badge" alt="10 categories" />
-  <img src="https://img.shields.io/badge/Format-JSON-475569?style=for-the-badge&logo=json&logoColor=white" alt="JSON format" />
-</p>
+A store owner wants to see which campaigns drove purchases yesterday without exporting spreadsheets. This workflow reads campaign insights, calculates account totals and sends a daily HTML email. It never edits ads or budgets.
 
-[Explore projects](#-complete-projects) · [Browse categories](#-workflow-categories) · [Quick start](#-quick-start) · [Validation](#-validation) · [License](#-license) · [Contributing](#-contributing)
+[**Explore the project**](Projects/Meta_Ads_Reporting) · [Try the offline demo](Projects/Meta_Ads_Reporting/demo.json) · [View the sample report](Projects/Meta_Ads_Reporting/sample-report.html)
 
----
+| Sample campaign | Spend | Purchases | Purchase value | ROAS |
+|:--|--:|--:|--:|--:|
+| Prospecting | $60 | 3 | $180 | 3.00× |
+| Returning visitors | $30 | 4 | $240 | 8.00× |
+| New creative | $10 | 0 | $0 | 0.00× |
+| **Account total** | **$100** | **7** | **$420** | **4.20×** |
 
-## Overview
+*Illustrative USD data. The demo runs locally without a Meta account or an email service.*
+
+## Project directory
+
+| Project | Trigger | Output |
+|---|---|---|
+| [Meta Ads reporting](Projects/Meta_Ads_Reporting) | Manual demo or daily schedule | Campaign breakdown and email report |
+| [Lead capture and scoring](Projects/Lead_Capture_API) | Webhook | Validated lead and score |
+| [Support ticket routing](Projects/Support_Ticket_Router) | Webhook | Assigned team and priority |
+
+## Workflow library
 
 | Collection | Count | Description |
 |---|---:|---|
-| Complete projects | 2 | End-to-end webhook projects with request processing and JSON responses |
+| Project workflows | 4 | Three projects including two reporting workflows |
 | Working examples | 10 | Demonstrations of workflow logic using sample data |
 | Starter templates | 90 | Trigger and sample-payload foundations for building custom automations |
 | Community workflows | 80 | Third-party workflows retained with source attribution |
-| **Total** | **182** | **Workflow assets across the repository** |
+| **Total** | **184** | **Workflow assets across the repository** |
 
 > **Important:** The examples and starter templates are learning foundations, not a guarantee that every workflow is production-ready. Review, configure, and test each workflow before using it in a live environment.
-
-## Complete projects
-
-These projects demonstrate complete webhook request/response patterns.
-
-| Project | Description | Location |
-|---|---|---|
-| **Lead Capture and Scoring API** | Receives lead data, validates the payload, and calculates a lead score. | [Open project](Projects/Lead_Capture_API) |
-| **Support Ticket Router** | Accepts support messages and assigns a team and priority. | [Open project](Projects/Support_Ticket_Router) |
-
-### Typical project flow
-
-```mermaid
-flowchart LR
-    A[Incoming HTTP Request] --> B[Webhook Trigger]
-    B --> C[Validate Payload]
-    C --> D[Process Data]
-    D --> E[Return JSON Response]
-```
 
 ## Featured working examples
 
@@ -145,7 +137,7 @@ These third-party workflows are **not original work by this repository's maintai
 ```text
 n8n-project/
 ├── LICENSE                 # MIT license for maintainer-created materials only
-├── Projects/               # Complete webhook-based projects
+├── Projects/               # Reporting and webhook projects
 ├── AI_ML/                  # AI and text-processing workflows
 ├── Lead_Generation/        # Lead capture and scoring examples
 ├── Email_Automation/       # Email and support workflows
@@ -203,11 +195,3 @@ For new workflows, include a clear name, purpose, trigger details, required cred
 ## Maintainer
 
 Maintained by **[azhar-data](https://github.com/azhar-data)**.
-
-If this collection helps your learning or automation work, consider giving the repository a ⭐ on GitHub.
-
----
-
-<p align="center">
-  <b>Build smarter workflows. Automate repetitive work. Keep learning.</b>
-</p>

@@ -1,0 +1,126 @@
+{
+  "name": "Meta Ads | Offline demo",
+  "nodes": [
+    {
+      "id": "79228467-77be-434c-9c27-1b50c4b86eb0",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "name": "Fictional campaign data",
+      "id": "da10cde4-d66b-4a74-b3ff-b701e3cc8288",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows=[['Prospecting',60,6000,120,3,180],['Returning visitors',30,2000,80,4,240],['New creative',10,2000,20,0,0]];\n const purchase=value=>[{action_type:'purchase',value:String(value)}];\n return [{json:{data:rows.map(([campaign_name,spend,impressions,clicks,count,value],i)=>({\n  campaign_name,campaign_id:String(i+1),date_start:'2026-06-01',account_currency:'USD',\n  spend,impressions,clicks,actions:purchase(count),action_values:purchase(value)\n }))}}];"
+      },
+      "position": [
+        250,
+        200
+      ]
+    },
+    {
+      "id": "1785fe24-1831-489c-95f1-6e68b4c69729",
+      "name": "Campaign performance",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const page=$input.first().json;\n  if(!Array.isArray(page.data)) throw new Error('Expected the Meta Insights data array');\n  if(page.paging?.next) throw new Error('More than one page. Add cursor pagination before using these results.');\n  const number=x=>x!=null && String(x).trim()!=='' && Number.isFinite(Number(x))?Number(x):null;\n  const ratio=(a,b)=>a!==null && b>0?Number((a/b).toFixed(3)):null;\n  const readPurchase=arr=>number(arr?.find(x=>x.action_type==='purchase')?.value);\n  const campaigns=page.data.map(r=>{\n    const spend=number(r.spend), clicks=number(r.clicks), impressions=number(r.impressions);\n    const purchases=readPurchase(r.actions), value=readPurchase(r.action_values);\n    return {date:r.date_start,campaign_id:r.campaign_id,campaign:r.campaign_name,currency:r.account_currency,\n      spend,impressions,clicks,ctr_pct:ratio(clicks===null?null:clicks*100,impressions),cpc:ratio(spend,clicks),\n      attributed_purchases:purchases,attributed_value:value,cost_per_purchase:ratio(spend,purchases),\n      roas:ratio(value,spend),review:spend>0 && purchases===null?'Check purchase tracking and attribution':spend>0 && purchases===0?'Spend with zero reported purchases':'No automatic action'};\n  });\n  return [{json:{campaigns,count:campaigns.length}}];"
+      },
+      "position": [
+        500,
+        200
+      ]
+    },
+    {
+      "name": "Build report",
+      "id": "2865d3d3-7f76-4c43-92d8-6b74ebc7edf6",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows=$input.first().json.campaigns;\n const demo=true;\n const date=rows[0]?.date, currency=rows[0]?.currency;\n if(rows.length && (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)|| !/^[A-Z]{3}$/.test(currency)||rows.some(r=>r.currency!==currency||r.date!==date)))throw Error('Check report dates and currencies');\n const total=k=>rows.length && rows.every(r=>Number.isFinite(r[k]))?rows.reduce((n,r)=>n+r[k],0):null;\n const div=(n,d)=>n!==null&&d>0?n/d:null;\n const spend=total('spend'), value=total('attributed_value'), purchases=total('attributed_purchases'), clicks=total('clicks'), impressions=total('impressions');\n const summary={spend,purchases,value,clicks,impressions,roas:div(value,spend),cpa:div(spend,purchases),ctr_pct:div(clicks===null?null:100*clicks,impressions),cpc:div(spend,clicks)};\n const escape=x=>String(x??'Unknown').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');\n const fmt=(x,s='')=>x===null?'—':x.toFixed(2)+s;\n const body=rows.map(r=>'<tr><td style=\"padding:12px 5px\">'+escape(r.campaign)+'</td>'+[fmt(r.spend),r.clicks??'—',fmt(r.ctr_pct,'%'),fmt(r.cpc),r.attributed_purchases??'—',fmt(r.cost_per_purchase),fmt(r.attributed_value),fmt(r.roas,'×')].map(v=>'<td align=\"right\">'+v+'</td>').join('')+'</tr>').join('');\n const notes=rows.filter(r=>r.review!=='No automatic action').map(r=>'<li>'+escape(r.campaign)+' · '+r.review+'</li>').join('');\n const subject=(demo?'[DEMO] ':'')+'Meta Ads | '+(date||'No campaigns returned');\n const html=`<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${subject}</title></head>\n <body style=\"background:#eef3f6;font:15px/1.5 Arial,sans-serif;color:#122c42;margin:0;padding:4%\">\n <div style=\"max-width:930px;background:white;margin:auto;border-radius:16px;overflow:hidden\">\n <div style=\"background:#102e46;padding:28px;color:white\"><b style=\"color:#5ce1c4;letter-spacing:2px\">META ADS  /  ${demo?'SAMPLE DATA':'DAILY REPORT'}</b>\n <h1 style=\"margin:12px 0 0\">Campaign performance</h1>${date||'Yesterday'} · ${currency||'No data'}</div>\n <div style=\"padding:24px\">${rows.length?`\n <table width=\"100%\" cellpadding=\"6\" style=\"background:#e0f7f1;text-align:center\"><tr>${[['Spend',fmt(spend)],['Purchases',purchases??'—'],['Purchase value',fmt(value)],['ROAS',fmt(summary.roas,'×')]].map(([k,v])=>'<td>'+k+'<br><b style=\"font-size:21px\">'+v+'</b></td>').join('')}</tr></table>\n <p>${clicks??'—'} clicks · ${fmt(summary.ctr_pct,'%')} CTR · ${fmt(summary.cpc)} CPC · ${fmt(summary.cpa)} cost per purchase</p>\n <div style=\"overflow:auto\"><table width=\"100%\" cellpadding=\"5\" style=\"font-size:14px;border-collapse:collapse\"><tr style=\"background:#eef3f6;text-align:right\"><th align=\"left\">Campaign</th><th>Spend</th><th>Clicks</th><th>CTR</th><th>CPC</th><th>Orders*</th><th>CPA</th><th>Value</th><th>ROAS</th></tr>${body}</table></div>\n ${notes?'<h3>Review</h3><ul>'+notes+'</ul>':''}\n <p style=\"color:#516576;font-size:13px\">* Meta-attributed purchases. ROAS measures purchase value per unit of ad spend. A dash marks missing data or an undefined ratio.</p>`:'No campaigns were returned. Check account access, date and delivery.'}</div></div></body></html>`;\n return [{json:{subject,summary,html,campaigns:rows}}];"
+      },
+      "position": [
+        750,
+        200
+      ]
+    },
+    {
+      "name": "Download report",
+      "id": "88aef890-ed15-439c-985e-8288eb441c21",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "html",
+        "options": {
+          "fileName": "sample-report.html"
+        }
+      },
+      "position": [
+        1000,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Fictional campaign data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fictional campaign data": {
+      "main": [
+        [
+          {
+            "node": "Campaign performance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Campaign performance": {
+      "main": [
+        [
+          {
+            "node": "Build report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build report": {
+      "main": [
+        [
+          {
+            "node": "Download report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  }
+}
